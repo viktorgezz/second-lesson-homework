@@ -2,6 +2,7 @@ package ru.viktorgezz.task2.sorting;
 
 import java.util.List;
 
+// O(n^2)
 public class InsertionSorting extends ASorting implements Sorting {
 
     @Override

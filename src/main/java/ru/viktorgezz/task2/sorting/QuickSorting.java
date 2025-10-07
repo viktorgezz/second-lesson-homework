@@ -3,6 +3,7 @@ package ru.viktorgezz.task2.sorting;
 import java.util.Collections;
 import java.util.List;
 
+// O(n*log*n)
 public class QuickSorting extends ASorting implements Sorting{
 
     @Override

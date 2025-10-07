@@ -25,15 +25,16 @@ public class RunnableQueueTask5 {
 
     private static void runApplication() {
         final Queue<String> taskQueue = new LinkedList<>();
+        final StoppageState state = new StoppageState();
 
         final Task taskProcessor = new QueueTask(taskQueue);
-        final TaskGenerator taskGenerator = new TaskGenerator(taskQueue);
-        final UserInputHandler inputHandler = new UserInputHandler(taskProcessor, taskGenerator);
+        final TaskGenerator taskGenerator = new TaskGenerator(taskQueue, state);
+        final UserInputHandler inputHandler = new UserInputHandler(taskProcessor, taskGenerator,state);
 
         taskProcessor.start();
         new Thread(taskGenerator).start();
 
-        inputHandler.listenForStopCommand();
+        inputHandler.startListening();
     }
 
 }
