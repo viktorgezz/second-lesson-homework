@@ -1,0 +1,55 @@
+package ru.viktorgezz.task5.queue;
+
+import java.util.Queue;
+
+public class HandlerQueue implements Runnable{
+
+    private final Queue<String> queue;
+    private final QueueTask task;
+
+    public HandlerQueue(
+            Queue<String> queue, QueueTask task) {
+        this.queue = queue;
+        this.task = task;
+    }
+
+    @Override
+    public void run() {
+        System.out.println("--> Процесс обработки запущен.");
+        while (task.isRunning()) {
+            String data;
+            synchronized (queue) {
+                while (queue.isEmpty() && task.isRunning()) {
+                    try {
+                        queue.wait();
+                    } catch (InterruptedException e) {
+                        Thread.currentThread().interrupt();
+                        System.out.println("Поток был прерван и останавливается.");
+                        task.stop();
+                    }
+                }
+
+                if (!task.isRunning()) {
+                    break;
+                }
+
+                data = queue.poll();
+            }
+
+            if (data != null) {
+                process(data);
+                System.out.println("Куча: " + queue);
+            }
+        }
+        System.out.println("<-- Процесс обработки остановлен.");
+    }
+
+    private void process(String data) {
+        System.out.printf("...Обработка данных: [%s]%n", data);
+        try {
+            Thread.sleep(500);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+    }
+}
