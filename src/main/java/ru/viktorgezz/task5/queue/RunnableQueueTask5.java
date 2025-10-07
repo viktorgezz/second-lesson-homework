@@ -27,7 +27,7 @@ public class RunnableQueueTask5 {
         final Queue<String> taskQueue = new LinkedList<>();
         final StoppageState state = new StoppageState();
 
-        final Task taskProcessor = new QueueTask(taskQueue);
+        final Task taskProcessor = new QueueTask(taskQueue, state);
         final TaskGenerator taskGenerator = new TaskGenerator(taskQueue, state);
         final UserInputHandler inputHandler = new UserInputHandler(taskProcessor, taskGenerator,state);
 

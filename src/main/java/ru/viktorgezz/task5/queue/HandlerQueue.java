@@ -6,17 +6,22 @@ public class HandlerQueue implements Runnable{
 
     private final Queue<String> queue;
     private final QueueTask task;
+    private final StoppageState state;
 
     public HandlerQueue(
-            Queue<String> queue, QueueTask task) {
+            Queue<String> queue,
+            QueueTask task,
+            StoppageState state
+            ) {
         this.queue = queue;
         this.task = task;
+        this.state = state;
     }
 
     @Override
     public void run() {
         System.out.println("--> Процесс обработки запущен.");
-        while (task.isRunning()) {
+        while (task.isRunning() && !state.isPaused()) {
             String data;
             synchronized (queue) {
                 while (queue.isEmpty() && task.isRunning()) {

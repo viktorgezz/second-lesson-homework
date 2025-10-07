@@ -21,7 +21,7 @@ public class Main {
                 RunnableTask3.class,
                 RunnableTask4.class,
                 RunnableQueueTask5.class
-                );
+        );
 
         launches.forEach(task -> {
             try {
@@ -29,11 +29,8 @@ public class Main {
                 mainMethod.invoke(null, (Object) new String[]{});
             } catch (NoSuchMethodException e) {
                 System.out.printf("У класса: %s не обнаружен метод static void main(String[] args)%n", task.getName());
-            } catch (InvocationTargetException e) {
+            } catch (InvocationTargetException | IllegalAccessException e) {
                 throw new RuntimeException(e);
-            } catch (IllegalAccessException e) {
-                throw new RuntimeException(e);
-            } catch (NullPointerException e) {
             }
         });
     }

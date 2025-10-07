@@ -10,8 +10,14 @@ public class QueueTask implements Task {
 
     private volatile boolean running = false;
 
-    public QueueTask(Queue<String> queue) {
+    private final StoppageState state;
+
+    public QueueTask(
+            Queue<String> queue,
+            StoppageState state
+            ) {
         this.queue = queue;
+        this.state = state;
     }
 
     @Override
@@ -22,7 +28,7 @@ public class QueueTask implements Task {
         }
 
         running = true;
-        Thread workerThread = new Thread(new HandlerQueue(queue, this));
+        Thread workerThread = new Thread(new HandlerQueue(queue, this, state));
         workerThread.start();
     }
 

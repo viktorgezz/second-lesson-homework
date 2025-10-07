@@ -68,7 +68,12 @@ public class HttpServiceImpl implements HttpService {
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(uri)).build();
         HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+        if (response.statusCode() < 200 || response.statusCode() >= 300) {
+            System.err.println("HTTP-ошибка: " + response.statusCode());
+            System.err.println("Тело ответа: " + response.body());
 
+            return mapper.createObjectNode();
+        }
         return mapper.readTree(response.body());
     }
 
@@ -78,6 +83,13 @@ public class HttpServiceImpl implements HttpService {
                 .header("Accept", typeResponse)
                 .build();
         HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+
+        if (response.statusCode() < 200 || response.statusCode() >= 300) {
+            System.err.println("HTTP-ошибка: " + response.statusCode());
+            System.err.println("Тело ответа: " + response.body());
+
+            return mapper.createObjectNode();
+        }
 
         return mapper.readTree(response.body());
     }

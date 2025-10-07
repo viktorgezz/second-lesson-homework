@@ -25,6 +25,7 @@ public class TaskGenerator implements Runnable {
             try {
                 for (int i = 0; i < 10 && running; i++) {
                     generateAndAddTask();
+                    generateAndAddTask();
                     Thread.sleep(1000);
                 }
 

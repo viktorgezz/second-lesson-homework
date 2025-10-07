@@ -34,7 +34,7 @@ public class RunnableTask4 {
             System.out.println("----------");
 
         } catch (IOException | InterruptedException e) {
-            throw new RuntimeException(e);
+            System.err.printf("Сообщение о ошибке: %s", e.getMessage());
         }
     }
 }
